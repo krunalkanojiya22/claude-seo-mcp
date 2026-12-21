@@ -1,0 +1,43 @@
+# Local run:  ./run-local.sh        (or: docker compose up -d --build)
+# Reads settings from ./.env (copy .env.example). Listens on 127.0.0.1 only.
+name: claude-seo-mcp
+
+services:
+  seo-mcp:
+    build: .
+    image: claude-seo-mcp:local
+    restart: unless-stopped
+
+    # Loopback only: other machines on your network cannot reach it. Change
+    # SEO_MCP_LOCAL_PORT in the shell/.env if 8080 is taken.
+    ports:
+      - "127.0.0.1:${SEO_MCP_LOCAL_PORT:-8080}:8080"
+
+    env_file:
+      - path: .env
+        required: false          # no .env => no token => server refuses to start (fails closed)
+    environment:
+      PORT: "8080"
+      SEO_MCP_HOST: "0.0.0.0"    # inside the container; the published port above is loopback-only
+
+    # Chromium renders untrusted pages, so give the container as little as it can work with.
+    read_only: true
+    tmpfs:
+      - /tmp:size=512m
+      - /home/app:size=64m,uid=10001
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    pids_limit: 512
+    mem_limit: 2g
+    shm_size: 1g                 # Chromium crashes on heavy pages with Docker's default 64 MB
+
+    # Lets the container reach a dev server on this machine as host.docker.internal. It is inert
+    # unless you also name that host in .env (CLAUDE_SEO_LOCAL_TARGETS), see README.
+    extra_hosts: ["host.docker.internal:host-gateway"]
+
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8080/healthz', timeout=4)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+      retries: 3

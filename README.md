@@ -53,6 +53,22 @@ Also on: per-identity rate limit, `/healthz` is the only open route (returns `{"
 optional Host-header allow-list (`SEO_MCP_ALLOWED_HOSTS`), stateless HTTP (no session state to lose
 on restart or scale-to-zero).
 
+## Run locally with Docker
+
+```bash
+./run-local.sh        # creates .env with a random token on first run, builds, starts, prints the connect command
+docker compose logs -f
+docker compose down
+```
+Serves `http://127.0.0.1:8080/mcp` (loopback only; change with `SEO_MCP_LOCAL_PORT`). Settings come
+from `./.env` (git-ignored); with no `.env` or token the container refuses to start rather than
+run open. The compose file runs the image with a read-only filesystem, all capabilities dropped,
+`no-new-privileges`, 2 GB memory and a 1 GB `/dev/shm` for Chromium.
+
+The tools refuse private and loopback addresses, so a site on your own machine is blocked by
+default. To audit one, add `CLAUDE_SEO_LOCAL_TARGETS=host.docker.internal:3000` to `.env`, restart, then audit `http://host.docker.internal:3000/`. Upstream
+honours only the named host:port, only for the first URL, never for redirects or subresources.
+
 ## Deploy (Railway / Fly.io)
 
 One `Dockerfile` serves both: Python 3.13-slim, Chromium headless shell + system libraries

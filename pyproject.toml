@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "claude-seo-mcp"
+version = "0.1.0"
+description = "MCP server (streamable HTTP, sign-in protected) exposing the claude-seo analysis scripts as tools and its skill guides as prompts."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "DataFlowSEO" }]
+dependencies = [
+  "fastmcp>=4.2,<5",
+  # Runtime of the vendored claude-seo scripts (versions follow upstream's requirements.txt;
+  # the google-* / report-generation extras are not needed by the vendored subset).
+  "beautifulsoup4>=4.15,<5",
+  "requests>=2.34.2,<3",
+  "idna>=3.20,<4",
+  "lxml>=6.1.3,<7",
+  "lxml_html_clean>=0.4.5,<1",
+  "urllib3>=2.8,<3",
+  "certifi",
+  "trafilatura>=2.2,<3",
+  "htmldate>=1.11,<2",
+  "courlan>=1.4,<2",
+  "playwright>=1.65.1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+claude-seo-mcp = "claude_seo_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+claude_seo_mcp = ["catalog.json", "vendor/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

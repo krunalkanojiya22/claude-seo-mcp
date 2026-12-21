@@ -1,0 +1,312 @@
+{
+  "tools": [
+    {
+      "name": "page_audit",
+      "script": "page_checks.py",
+      "kind": "http",
+      "summary": "49 deterministic on-page checks (title, meta, headings, canonical, images, links, social, JSON-LD syntax)",
+      "skills": [
+        "seo-page"
+      ]
+    },
+    {
+      "name": "parse_page",
+      "script": "parse_html.py",
+      "kind": "http",
+      "summary": "Extract SEO elements: title, meta, heading outline, links, images, hreflang, JSON-LD",
+      "skills": [
+        "seo-page",
+        "seo-images"
+      ]
+    },
+    {
+      "name": "schema_check",
+      "script": "parse_html.py + schema_ecommerce_validate.py",
+      "kind": "http",
+      "summary": "Extract JSON-LD from a page; validate Product markup against Google merchant rules",
+      "skills": [
+        "seo-schema",
+        "seo-ecommerce"
+      ]
+    },
+    {
+      "name": "schema_generate",
+      "script": "schema_generate.py",
+      "kind": "pure",
+      "summary": "Generate JSON-LD: Reservation, OrderAction, DiscussionForumPosting, ProfilePage",
+      "skills": [
+        "seo-schema"
+      ]
+    },
+    {
+      "name": "fetch_page",
+      "script": "fetch_page.py",
+      "kind": "http",
+      "summary": "SSRF-safe page fetch with timing, headers, optional render",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "render_page",
+      "script": "render_page.py",
+      "kind": "browser",
+      "summary": "Headless-rendered HTML, extracted text, dates, JSON-LD; SPA-aware",
+      "skills": [
+        "seo-technical",
+        "seo-content"
+      ]
+    },
+    {
+      "name": "screenshot",
+      "script": "capture_screenshot.py",
+      "kind": "browser",
+      "summary": "Viewport screenshots (desktop/laptop/tablet/mobile) returned as images",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "page_speed",
+      "script": "pagespeed_check.py",
+      "kind": "google-key",
+      "summary": "PageSpeed Insights lab data + CrUX field data",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "lcp_subparts",
+      "script": "lcp_subparts.py",
+      "kind": "google-key",
+      "summary": "LCP subparts breakdown from CrUX",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "ai_readiness",
+      "script": "agentic_check.py",
+      "kind": "http",
+      "summary": "AI/agent readiness: robots.txt AI crawlers, llms.txt, Markdown delivery, ARD, .well-known, WebMCP",
+      "skills": [
+        "seo-geo",
+        "seo-agentic"
+      ]
+    },
+    {
+      "name": "lighthouse_agentic",
+      "script": "lighthouse_agentic.py",
+      "kind": "google-key",
+      "summary": "Lighthouse Agentic Browsing score via PageSpeed Insights",
+      "skills": [
+        "seo-agentic"
+      ]
+    },
+    {
+      "name": "agent_ux",
+      "script": "agent_ux_check.py",
+      "kind": "http",
+      "summary": "Agent-friendliness of a page (forms, labels, structure)",
+      "skills": [
+        "seo-agentic"
+      ]
+    },
+    {
+      "name": "transport_check",
+      "script": "transport_check.py",
+      "kind": "http",
+      "summary": "TLS certificate, security headers, http\u2192https and www redirects",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "sitemap_discovery",
+      "script": "sitemap_discovery.py",
+      "kind": "http",
+      "summary": "Find and analyse sitemaps via robots.txt and common paths",
+      "skills": [
+        "seo-sitemap"
+      ]
+    },
+    {
+      "name": "crawl_site",
+      "script": "crawl_site.py",
+      "kind": "http",
+      "summary": "Bounded robots-aware internal-link crawl: orphans, depth, status codes",
+      "skills": [
+        "seo-audit",
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "preload_check",
+      "script": "preload_check.py",
+      "kind": "http",
+      "summary": "Speculation Rules, bfcache hints, preload/prerender detection",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "content_quality",
+      "script": "content_quality.py",
+      "kind": "pure",
+      "summary": "QRG-aligned filler / AI-pattern / density / repetition scoring of text",
+      "skills": [
+        "seo-content"
+      ]
+    },
+    {
+      "name": "content_verify",
+      "script": "content_verify.py",
+      "kind": "pure",
+      "summary": "Extract verifiable claims and flag those lacking citations",
+      "skills": [
+        "seo-content"
+      ]
+    },
+    {
+      "name": "metadata_template",
+      "script": "metadata_template.py",
+      "kind": "pure",
+      "summary": "Detect templated title/description pairs",
+      "skills": [
+        "seo-page"
+      ]
+    },
+    {
+      "name": "parasite_risk",
+      "script": "parasite_risk.py",
+      "kind": "http",
+      "summary": "Parasite-SEO risk scan for a list of URLs",
+      "skills": [
+        "seo-content"
+      ]
+    },
+    {
+      "name": "image_duplicates",
+      "script": "image_duplicates.py",
+      "kind": "http",
+      "summary": "Exact and near-duplicate images on a page (SHA-256 + dHash)",
+      "skills": [
+        "seo-images"
+      ]
+    },
+    {
+      "name": "ucp_check",
+      "script": "ucp_check.py",
+      "kind": "http",
+      "summary": "Universal Commerce Protocol profile audit",
+      "skills": [
+        "seo-ecommerce"
+      ]
+    },
+    {
+      "name": "google_updates",
+      "script": "seo_updates.py",
+      "kind": "pure",
+      "summary": "Primary-source Google search update history (bundled data)",
+      "skills": [
+        "seo-technical"
+      ]
+    },
+    {
+      "name": "serp_overlap",
+      "script": "serp_overlap.py",
+      "kind": "pure",
+      "summary": "Pairwise overlap matrix from saved SERP results",
+      "skills": [
+        "seo-cluster"
+      ]
+    }
+  ],
+  "support_scripts": [
+    "browser_proxy.py",
+    "google_auth.py",
+    "profile_paths.py",
+    "url_safety.py"
+  ],
+  "excluded_scripts": {
+    "agentic_fix.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "analyze_visual.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "backlinks_auth.py": "Backlink workflow: needs Bing API credentials or multi-GB Common Crawl graph downloads.",
+    "bing_webmaster.py": "Backlink workflow: needs Bing API credentials or multi-GB Common Crawl graph downloads.",
+    "claude-seo": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "commoncrawl_graph.py": "Backlink workflow: needs Bing API credentials or multi-GB Common Crawl graph downloads.",
+    "consistency_check.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "content_humanize.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "crux_history.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "dataforseo_costs.py": "Paid DataForSEO API helpers. DataFlowSEO's own MCP is the natural home for these.",
+    "dataforseo_merchant.py": "Paid DataForSEO API helpers. DataFlowSEO's own MCP is the natural home for these.",
+    "dataforseo_normalize.py": "Paid DataForSEO API helpers. DataFlowSEO's own MCP is the natural home for these.",
+    "domain_history.py": "Shells out to the system whois binary; not present in the slim image.",
+    "drift_baseline.py": "Stateful: baselines live in a local SQLite file. Needs per-user persistent storage before it can be hosted.",
+    "drift_compare.py": "Stateful: baselines live in a local SQLite file. Needs per-user persistent storage before it can be hosted.",
+    "drift_history.py": "Stateful: baselines live in a local SQLite file. Needs per-user persistent storage before it can be hosted.",
+    "drift_report.py": "Stateful: baselines live in a local SQLite file. Needs per-user persistent storage before it can be hosted.",
+    "ga4_report.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "gbp_deprecation_lint.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "google_properties.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "google_report.py": "PDF/XLSX report generator (WeasyPrint, matplotlib, openpyxl). Heavy native deps, produces files, not a tool call.",
+    "gsc_inspect.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "gsc_query.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "indexing_notify.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "indexnow_submit.py": "Writes outward (submits URLs to search engines). Deliberately not exposed on a shared endpoint.",
+    "iptc_ai_label.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "keyword_discover.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "keyword_planner.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "matomo_auth.py": "Per-site credentials (Matomo token, Shopify Crawler Access signing key).",
+    "matomo_report.py": "Per-site credentials (Matomo token, Shopify Crawler Access signing key).",
+    "nlp_analyze.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted.",
+    "portability_check.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "product_matrix.py": "Works on local files / prior crawl output, or rewrites content. Candidate for a later release.",
+    "release_sign.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "runtime.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "shopify_crawl.py": "Per-site credentials (Matomo token, Shopify Crawler Access signing key).",
+    "shopify_env.py": "Per-site credentials (Matomo token, Shopify Crawler Access signing key).",
+    "sync_flow.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "unlighthouse_http_proxy.cjs": "Needs Node and the Unlighthouse CLI; heavy, minutes-long runs.",
+    "unlighthouse_run.py": "Needs Node and the Unlighthouse CLI; heavy, minutes-long runs.",
+    "validate_audit_data.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "validate_backlink_report.py": "Backlink workflow: needs Bing API credentials or multi-GB Common Crawl graph downloads.",
+    "verify_backlinks.py": "Backlink workflow: needs Bing API credentials or multi-GB Common Crawl graph downloads.",
+    "verify_release.py": "Upstream plugin tooling (installer, release signing, repo lint), not SEO analysis.",
+    "youtube_search.py": "Needs a Google OAuth/service-account identity or paid Ads access. A shared hosted server should not hold one user's Google login; add per-user OAuth later if wanted."
+  },
+  "skills": [
+    "seo",
+    "seo-audit",
+    "seo-page",
+    "seo-technical",
+    "seo-content",
+    "seo-content-brief",
+    "seo-schema",
+    "seo-sitemap",
+    "seo-images",
+    "seo-geo",
+    "seo-agentic",
+    "seo-local",
+    "seo-plan",
+    "seo-programmatic",
+    "seo-competitor-pages",
+    "seo-hreflang",
+    "seo-cluster",
+    "seo-sxo",
+    "seo-ecommerce"
+  ],
+  "excluded_skills": {
+    "seo-google": "Drives Google OAuth APIs (GSC, GA4, Indexing).",
+    "seo-backlinks": "Needs backlink API credentials.",
+    "seo-dataforseo": "Paid DataForSEO MCP mirror; belongs in DataFlowSEO's MCP.",
+    "seo-maps": "Needs DataForSEO / Maps API access.",
+    "seo-drift": "Needs persistent baseline storage (see drift scripts).",
+    "seo-flow": "FLOW prompt-library sync tooling.",
+    "seo-publish": "Writes to Git and opens PRs; not a hosted-server job.",
+    "seo-image-gen": "Image generation extension (separate paid API).",
+    "seo-bing": "Bing Webmaster / IndexNow credentials.",
+    "seo-shopify": "Shopify Crawler Access credentials.",
+    "seo-posthog": "PostHog MCP mirror."
+  }
+}
